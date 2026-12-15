@@ -568,3 +568,87 @@ tr:focus-visible {
     min-width: 100%;
   }
 }
+
+/* COMPACT HEADER */
+
+.compactHero {
+  padding: 22px 32px;
+}
+
+.compactHero h1 {
+  font-size: 30px;
+  margin: 10px 0 0;
+}
+
+/* DOMINANT SEARCH */
+
+.toolbar {
+  align-items: end;
+}
+
+.toolbar .search {
+  flex: 3;
+  min-width: 320px;
+}
+
+.toolbar .search input {
+  min-height: 56px;
+  font-size: 16px;
+  padding: 15px 18px;
+  border: 2px solid #b7d6e7;
+  background: white;
+}
+
+.toolbar .search input:focus {
+  border-color: #087ba6;
+  outline: none;
+  box-shadow: 0 0 0 3px #087ba622;
+}
+
+.topicsToggle {
+  min-height: 56px;
+  white-space: nowrap;
+}
+
+/* TOPIC SIDEBAR */
+
+.topicsOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0a1e3377;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.topicsSidebar {
+  width: min(390px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: white;
+  padding: 25px;
+  box-shadow: 10px 0 35px #00172b33;
+}
+
+.topicsSidebar .presets {
+  grid-template-columns: 1fr;
+}
+
+.topicsSidebar .presetHeading {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.topicsSidebar .presetButton {
+  min-height: 80px;
+}
+
+@media (max-width: 650px) {
+  .toolbar .search {
+    min-width: 100%;
+  }
+
+  .compactHero {
+    padding: 20px;
+  }
+}
