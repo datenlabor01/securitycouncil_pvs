@@ -186,6 +186,8 @@ export default function Home() {
   const [editingPresets, setEditingPresets] =
     useState(false);
 
+  const [topicsOpen, setTopicsOpen] = useState(false);
+
   const [filters, setFilters] = useState({
     from: '',
     to: '',
@@ -571,53 +573,13 @@ export default function Home() {
 
       {/* HEADER */}
 
-      <header className="hero">
-
+      <header className="hero compactHero">
         <div className="kicker">
           <span className="dot" />
           SECURITY COUNCIL · DOCUMENT RESEARCH
         </div>
-
-        <h1>
-          PV Meetings <em>Explorer</em>
-        </h1>
-
-        <p>
-          Search English Security Council meeting records,
-          from meeting-level details to individual statements
-          and paragraphs.
-        </p>
-
-        <div className="stats">
-
-          <div>
-            <strong>
-              {loading
-                ? '…'
-                : total.toLocaleString()}
-            </strong>
-
-            <span>
-              Matching {
-                view === 'meetings'
-                  ? 'meetings'
-                  : 'paragraphs'
-              }
-            </span>
-          </div>
-
-          <div>
-            <strong>{rows.length}</strong>
-            <span>Results on this page</span>
-          </div>
-
-          <div>
-            <strong>10</strong>
-            <span>Editable topic presets</span>
-          </div>
-
-        </div>
-
+        
+        <h1>PV Meetings <em>Explorer</em></h1>
       </header>
 
       {/* MAIN WORKSPACE */}
@@ -627,6 +589,12 @@ export default function Home() {
         {/* SEARCH TOOLBAR */}
 
         <div className="toolbar">
+          <button
+          className="secondary topicsToggle"
+          onClick={() => setTopicsOpen(true)}
+            >
+              ☰ Topics
+          </button>
 
           <label className="search">
             Keywords (comma-separated)
@@ -708,6 +676,22 @@ export default function Home() {
           </button>
 
         </div>
+
+        {topicsOpen && (
+      <div className="topicsOverlay"
+        onMouseDown={e => {
+          if (e.target === e.currentTarget) {
+            setTopicsOpen(false);
+          }
+        }}
+        >
+        <aside className="topicsSidebar">
+          <button 
+            className="close"
+            onClick={() => setTopicsOpen(false)}
+          >
+            Close ×
+        </button>
 
         {/* KEYWORD PRESETS */}
 
@@ -868,6 +852,9 @@ export default function Home() {
           OR matches any term; AND requires all terms
           in the searchable record.
         </p>
+        </aside>
+      </div>
+    )}
 
         {/* VIEW TABS */}
 
