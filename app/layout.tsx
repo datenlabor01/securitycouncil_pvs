@@ -1,11 +1,19 @@
 import type { Metadata } from 'next';
-import './globals.css';
+import './style.css';
 
 export const metadata: Metadata = {
-  title: 'Council Record | Security Council PV Explorer',
-  description: 'Search English UN Security Council meeting paragraphs with precise keywords, document filters and context.',
+  title: 'Security Council PV Explorer',
+  description: 'Search English Security Council meeting records and paragraphs',
 };
 
-export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang="en"><body>{children}</body></html>;
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }
