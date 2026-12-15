@@ -536,7 +536,7 @@ export default function Home() {
       ),
     ].join('\r\n');
 
-    const url = URL.createObjectURL(
+    const url = window.URL.createObjectURL(
       new Blob(
         ['\uFEFF' + content],
         {
@@ -561,7 +561,7 @@ export default function Home() {
     anchor.remove();
 
     setTimeout(
-      () => URL.revokeObjectURL(url),
+      () => window.URL.revokeObjectURL(url),
       1000
     );
   };
