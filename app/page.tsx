@@ -275,7 +275,7 @@ const OFFICE_SECTION_LABELS = [
  { id: 'Section III', label: 'Part III · Section III — Article 2(5) and assistance' },
  { id: 'Section IV', label: 'Part III · Section IV — Non-intervention in domestic jurisdiction' },
 ] as const;
-export const OFFICE_KEYWORD_RULES: OfficeKeywordRule[] = getSearchConfig();
+const OFFICE_KEYWORD_RULES: OfficeKeywordRule[] = getSearchConfig();
 
 // Structured searches use pre-defined rules. The standard keyword bar is independent.
 type SectionId = (typeof OFFICE_SECTION_LABELS)[number]['id'];
