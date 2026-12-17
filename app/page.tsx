@@ -269,7 +269,7 @@ function getSearchConfig(): SearchConfigItem[] {
  ];
 }
 
-export const OFFICE_SECTION_LABELS = [
+const OFFICE_SECTION_LABELS = [
  { id: 'Section I', label: 'Part III · Section I — Self-determination and equal rights' },
  { id: 'Section II', label: 'Part III · Section II — Use of force and territorial integrity' },
  { id: 'Section III', label: 'Part III · Section III — Article 2(5) and assistance' },
