@@ -552,7 +552,9 @@ export default function Home() {
           if (!active) return;
           const p_rules = OFFICE_KEYWORD_RULES
             .filter(rule => rule.part === 'Part III' && rule.section === section)
-            .map(rule => ({ term: rule.term, secondaryKeywords: rule.secondaryKeywords }));
+            .map(rule => ({part: rule.part, section: rule.section, term: rule.term,
+                           secondaryKeywords: rule.secondaryKeywords
+                          }));
           const { data, error: requestError } = await db.rpc('pv_explorer_search_conditional_v1', {
             p_view: view, p_rules, p_logic: 'any', p_from: from, p_to: to,
             p_document: filters.document, p_agenda: filters.agenda,
