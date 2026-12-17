@@ -325,6 +325,7 @@ type Result = {
   paragraph_text: string | null;
   page: number | null;
   matched_paragraphs: number | null;
+  matched_keywords: string | null;
   total_count: number;
  section?: SectionId;
 };
@@ -741,6 +742,7 @@ export default function Home() {
   'speaker',
   'country',
   'paragraph_text',
+  'matched_keywords',
   'page',
   ];
 
@@ -809,6 +811,7 @@ export default function Home() {
   'Speaker',
   'Country',
   'Text',
+  'Matched keywords',
   'Page',
   'Document',
   ]
@@ -899,6 +902,9 @@ export default function Home() {
 
   {highlight(r.paragraph_text || '', r.section ? highlightsForSection(r.paragraph_text || '', r.section) : terms)}
 
+  </td>
+  <td>
+  {show(r.matched_keywords)}
   </td>
 
   <td>
